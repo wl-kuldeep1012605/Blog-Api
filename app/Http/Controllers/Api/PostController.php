@@ -78,8 +78,6 @@ public function index(Request $request)
     $post = Post::where('id', $id)
                 ->where('user_id', $request->user()->id)
                 ->first();
-
-    // If no post found, return friendly JSON
     if (!$post) {
         return response()->json([
             'message' => 'Post is not available'
@@ -94,6 +92,6 @@ public function index(Request $request)
     ], 200);
 }
 
-
-
 }
+
+

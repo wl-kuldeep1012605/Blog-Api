@@ -13,24 +13,17 @@ class AuthController extends Controller
     public function register(Request $request)
 
 {
-        // dd($request->all()); // See all input data
-        // return 200;
-
-    // Validate input
     $data = $request->validate([
         'name' => 'required|string',
         'email' => 'required|email|unique:users',
         'password' => 'required|min:6',  // No confirmation
     ]);
 
-    // Create user
     $user = User::create([
         'name' => $data['name'],
         'email' => $data['email'],
         'password' => bcrypt($data['password']), // HASH THE PASSWORD!
     ]);
-// dd($user);
-    // Return token
     return response()->json([
         'message' => 'User registered successfully',
         'token' => $user->createToken('api')->plainTextToken
@@ -44,21 +37,13 @@ class AuthController extends Controller
             'email' => 'required|email',
             'password' => 'required|min:6',
         ]);
-
-        // if (Auth::attempt($request->only('email', 'password'))) {
-        //     return response()->json([
-        //         'token' => Auth::user()->createToken('API Token')->plainTextToken
-        //     ]);
-        // }
         if (Auth::attempt($request->only('email', 'password'))) {
-            $user = Auth::user(); // store authenticated user
+            $user = Auth::user();
             return response()->json([
                 'message' => 'Login successful',
                 'token' => $user->createToken('api')->plainTextToken
             ], 200);
         }
-
-
         throw ValidationException::withMessages([
             'email' => ['The provided credentials are incorrect.'],
         ]);
